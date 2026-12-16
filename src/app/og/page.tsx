@@ -1,11 +1,8 @@
-import { ChanhDaiMarkIsometric } from "@/features/portfolio/components/chanhdai-mark-isometric"
-
 export default function Page() {
   return (
-    <div className="max-w-screen overflow-x-clip">
-      <div className="mx-auto flex h-screen flex-col justify-center md:max-w-3xl">
-        <ChanhDaiMarkIsometric />
-      </div>
+    <div className="mx-auto flex h-screen flex-col items-center justify-center gap-2">
+      <h1 className="text-4xl font-bold tracking-tight">彬少「Binshao」</h1>
+      <p className="text-muted-foreground">binshao.top</p>
     </div>
   )
 }

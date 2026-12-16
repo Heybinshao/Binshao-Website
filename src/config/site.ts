@@ -12,7 +12,7 @@ export const SITE_INFO = {
 }
 
 export const LICENSE = {
-  name: "CC BY-NC 4.0",
+  name: "MIT",
   url: "https://github.com/HeyBinshao/Binshao-Website/blob/main/LICENSE",
 }
 
@@ -40,7 +40,8 @@ export const MOBILE_NAV: NavItem<Route>[] = [
 export const X_HANDLE = "@Binshaogg"
 export const GITHUB_USERNAME = "HeyBinshao"
 export const SOURCE_CODE_GITHUB_REPO = "HeyBinshao/Binshao-Website"
-export const SOURCE_CODE_GITHUB_URL = "https://github.com/HeyBinshao/Binshao-Website"
+export const SOURCE_CODE_GITHUB_URL =
+  "https://github.com/HeyBinshao/Binshao-Website"
 
 export const SPONSORSHIP_URL = ""
 

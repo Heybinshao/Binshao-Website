@@ -68,11 +68,11 @@ export const metadata: Metadata = {
   keywords: SITE_INFO.keywords,
   authors: [
     {
-      name: "ncdai",
+      name: USER.displayName,
       url: SITE_INFO.url,
     },
   ],
-  creator: "ncdai",
+  creator: USER.username,
   openGraph: {
     siteName: SITE_INFO.name,
     url: "/",
@@ -129,7 +129,9 @@ export default function RootLayout({
           Thanks @tailwindcss. We inject the script via the `<Script/>` tag again,
           since we found the regular `<script>` tag to not execute when rendering a not-found page.
          */}
-        <Script src={`data:text/javascript;base64,${Buffer.from(themeScript).toString("base64")}`} />
+        <Script
+          src={`data:text/javascript;base64,${Buffer.from(themeScript).toString("base64")}`}
+        />
         <script
           type="text/javascript"
           dangerouslySetInnerHTML={{
@@ -142,7 +144,10 @@ export default function RootLayout({
           }}
         />
         <JsonLdScript data={getWebSiteJsonLd()} />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css"
+        />
         <link rel="preload" as="image" href="/binshao.jpg" />
       </head>
 
