@@ -18,11 +18,14 @@ export const getGitHubContributions = unstable_cache(
   async () => {
     try {
       const res = await fetch(
-        `${process.env.GITHUB_CONTRIBUTIONS_API_URL || "https://github-contributions.chanhdai.com"}/v4/${GITHUB_USERNAME}?y=last`,
+        `${process.env.GITHUB_CONTRIBUTIONS_API_URL || "https://github-contributions-api.jogruber.de"}/v4/${GITHUB_USERNAME}?y=last`,
         { signal: AbortSignal.timeout(5000) }
       )
+      if (!res.ok) {
+        return []
+      }
       const data = (await res.json()) as GitHubContributionsResponse
-      return data.contributions
+      return data.contributions ?? []
     } catch {
       return []
     }
