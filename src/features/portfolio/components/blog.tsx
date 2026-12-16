@@ -12,13 +12,22 @@ import {
 } from "@/features/portfolio/components/panel"
 import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
 
+import { HandwrittenArrow, HandwrittenNote } from "./handwritten-note"
+
 const ID = "blog"
 
 export function Blog() {
   const allPosts = getAllDocs()
 
   return (
-    <Panel id={ID}>
+    <Panel id={ID} className="relative">
+      <HandwrittenNote
+        className="top-6 right-full mr-4 hidden w-24 flex-col items-end xl:flex"
+        aria-hidden
+      >
+        <span className="-rotate-6">折腾记录</span>
+        <HandwrittenArrow className="size-7 translate-x-2 -scale-x-100 -rotate-6" />
+      </HandwrittenNote>
       <PanelHeader>
         <PanelTitle>
           <a href={`#${ID}`}>Blog</a>

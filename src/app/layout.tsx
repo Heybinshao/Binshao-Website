@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_INFO.url),
   title: {
     template: `%s – ${SITE_INFO.name}`,
-    default: `彬少-设计师`,
+    default: SITE_INFO.name,
   },
   description: SITE_INFO.description,
   keywords: SITE_INFO.keywords,
@@ -145,8 +145,17 @@ export default function RootLayout({
         />
         <JsonLdScript data={getWebSiteJsonLd()} />
         <link
+          rel="preconnect"
+          href="https://fontsapi.zeoseven.com"
+          crossOrigin="anonymous"
+        />
+        <link
           rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css"
+          href="https://fontsapi.zeoseven.com/292/main/result.css"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fontsapi.zeoseven.com/121/main/result.css"
         />
         <link rel="preload" as="image" href="/binshao.jpg" />
       </head>

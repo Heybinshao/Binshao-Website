@@ -1,0 +1,290 @@
+---
+title: "643本书，我让AI帮我拆出了一座知识库"
+description: "643本书，一个 Skill，全拆了。从手动调到自动跑，踩过的坑和方法论都在这。工具也给你备好了，直接拿去用。"
+createdAt: "2026-07-06"
+image: "/api/img?url=https%3A%2F%2Fmmbiz.qpic.cn%2Fmmbiz_jpg%2FyS9OeiaHSLnWNsLMTGY1QtrD2waUkQ4585ibJrncEzP2LpUX1AwZWjufiamD9jyAtLmicuV0ysnwW7FFicynFWQibKHqVWCKXVzQcPD2qq2rRDRaE%2F640%3Fwx_fmt%3Djpeg"
+category: "blog"
+tags: ["AI工作流", "拆书", "知识库"]
+---
+
+你好，我是彬少。
+
+一个经手过的东西都会变好用的人。
+
+> 643本 epub，643份拆解文档，每本 15-46KB。从第一本花了 2 小时手动调试，到后来每批 5 本自动跑完。
+
+---
+
+## [1] 我为什么要拆书
+
+我的硬盘里存了 600 多本 epub。平时看到感兴趣的书就顺手存下来，结果越攒越多——大部分翻了几页就搁置了，少数读完的，笔记也散落在各处。
+
+![](/api/img?url=https%3A%2F%2Fmmbiz.qpic.cn%2Fsz_mmbiz_png%2FyS9OeiaHSLnUwJoSVaEedoTjdjSibPszY7Nic8iawyQUx3DEhuB7iaIy2wmDMOaH9bibGLy6rY1FpCl2wbjf52ytARctQsyAXTP4HxpToUxmTibNia8%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg)
+
+问题不是「没书」，是「没时间看」。
+
+但不看不代表不需要。很多书的核心观点，其实几句话就能讲清楚。我不需要每本都精读，但我需要**在需要的时候，能快速知道这本书讲了什么**。
+
+于是我开始拆书——让 AI 把每本书的核心知识提取成一份结构化文档。这样，平时没时间看书的时候，翻翻拆解文档就能快速吸收；哪天对某个话题特别感兴趣了，再去找对应的原文深入阅读。
+
+---
+
+## [2] 我用的工具
+
+整个流程跑在 **MiMo Code**（小米的 AI 编程助手）上。它支持多 Agent 并行——我可以同时启动多个 AI 子任务，每个子任务独立处理一本书。（主要是有免费模型 mimo-v2.5 可以用hhh）
+
+![](/api/img?url=https%3A%2F%2Fmmbiz.qpic.cn%2Fmmbiz_png%2FyS9OeiaHSLnV3NrxkjCN1nAicXiaEicuYkzIhibZL60SPI2ooRJuprHTTUvWADbxxgh3jv2EsicFnAUGUVfX1Fv7xibfyEJDo7p46YtiamktBrwD6sY%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg)
+
+除此之外，我写了一个自定义 Skill，叫 **「书籍榨干器」**。这个 Skill 定义了拆书的完整流程、输出格式、质量标准。AI 在拆书时会加载这个 Skill，按里面的规矩执行。
+
+简单说：MiMo Code 是引擎，书籍榨干器是操作手册。
+
+---
+
+## [3] 「书籍榨干器」Skill 是什么
+
+这个 Skill 的核心理念只有一句话：**每一本书的知识，100% 提取出来，不浪费一页纸。**
+
+### 拆什么
+
+不是写书评，不是做摘抄，不是画思维导图。是把一本书的全部知识提取成结构化文档：
+
+- **核心命题**——这本书想论证什么
+- **关键概念**——作者定义了什么新概念
+- **心智模型/框架**——作者用了什么分析框架
+- **案例**——书中用了什么案例支撑论点
+- **金句**——原话保留，标注章节位置
+- **反模式**——作者反对什么做法
+- **行动清单**——读完可以做什么
+
+### 输出格式
+
+每本书输出一个 Markdown 文档，格式固定：
+
+```
+# [书名] - 完整拆解
+
+> 一句话核心命题
+
+## 主题章节内容（定义/机制/案例/启示）
+## 金句集锦
+## 反模式清单
+## 批判性审视
+## 行动清单
+## 一句话总结
+```
+
+### 核心原则
+
+> **完整 > 原话 > 结构 > 篇幅**
+
+宁可长，不要漏。不合并概念，不省略案例，不精简金句。拆给自己看的，不是出版。
+
+---
+
+## [4] 拆书流程
+
+最终跑通的流程分四个环节。
+
+### 第一步：格式转换
+
+用 pandoc 把 epub 转成 Markdown 文本，从 epub 元数据提取干净的书名（去掉副标题、作者名、出版社信息）。
+
+### 第二步：格式清理
+
+转换后的文本会残留 epub 格式垃圾——HTML 标签、CSS 类标记、封面图片引用。我写了一个 Python 脚本统一清理，得到干净的纯文本。
+
+### 第三步：并行拆解
+
+这是核心环节。我让 MiMo Code 同时启动 **5** 个 AI 子任务，每个子任务负责一本书的完整拆解：分段通读全文，提取所有概念、金句、案例，按格式写入拆解文档。
+
+> **为什么是 5 个而不是更多？**因为 10 个会触发 API 限速，5 个是我反复测试后的最优解。
+
+### 第四步：移动文件
+
+拆解完成后，把 epub 从「待拆解」目录移动到「已拆解」目录，避免下次重复拆解。
+
+重复以上流程，直到所有书拆完。
+
+---
+
+## [5] 踩过的坑
+
+### 坑一：文件名对不上
+
+**现象**：拆解文档的文件名与原文文件名不一致，导致数量对不上。
+
+**原因**：AI 自己简化了书名——去掉括号、作者名、副标题。
+
+**解决**：在指令中明确指定输出文件名，不让 AI 自己决定。
+
+（现在 Skill 里已经写死了）
+
+### 坑二：文件没有移动
+
+**现象**：第一批拆完，epub 还躺在「待拆解」目录里，下次又被重复拆解。
+
+**原因**：AI 只管拆解，不会主动帮你移动文件。
+
+**解决**：把「移动 epub」写进流程，每批拆完后自动执行。
+
+（现在 Skill 里已经写好了）
+
+### 坑三：Agent 全部挂掉
+
+**现象**：跑到第 8 批，5 个 AI 子任务同时启动，然后全部被中止。没有任何征兆，没有报错。
+
+**原因**：不确定，可能是 API 限速或执行异常。
+
+**解决**：检查 epub 没有被拆解过，直接重新启动。
+
+**教训**：AI 多 Agent 不是 100% 可靠的。卡住了就重启，不要纠结原因。
+
+### 坑四：差一本对不上
+
+**现象**：已拆解 epub 有 329 本，但拆解文档只有 328 个。差 1 本。
+
+**排查**：花了两个小时。先用标题提取对比，发现是误报；又用终端脚本匹配中文文件名，直接报错；最后用 Python 才定位到问题。
+
+**教训**：中文文件名是坑中之坑。涉及中文文件名的操作，一律用 Python。
+
+### 坑五：同一本书两个文件
+
+**现象**：有些书生成了两个拆解文件——文件名一个用全角点（·），一个用半角横杠（-）。
+
+**原因**：不同的 AI 子任务对命名规则的理解不一致。
+
+**解决**：统一命名为 -完整拆解.md 格式，清理重复文件。命名规则必须在指令里写死。（现在 Skill 里已经写死了）
+
+---
+
+## [6] 最终数据
+
+| 指标      | 数值                   |
+| --------- | ---------------------- |
+| epub 总数 | **643 本**             |
+| 书籍原文  | **643 本**             |
+| 拆解文档  | **643 个（一一对应）** |
+| 每本大小  | **15-46 KB**           |
+| 批次大小  | **5 本/批**            |
+
+**643** 本拆解文档，现在的用法：
+
+- 想了解某个领域，先搜拆解文档，10 分钟读完核心内容
+- 觉得某本书值得深读，再去翻原文
+- 写文章需要引用，直接从拆解文档里找金句和案例
+
+后续计划：
+
+- 给每个拆解文档打标签，建立主题索引
+- 做跨书的知识图谱——哪些书讨论了同一个概念
+- 用 AI 做「读书报告」——输入一个主题，自动从 **643** 本书里提取相关内容
+
+结合 obsidian 来进行使用的话，会很舒服很丝滑。（如果对我自己调整的 obsidian 的相关设置感兴趣的话，可以在评论区留言，届时我分享出来。）
+
+![](/api/img?url=https%3A%2F%2Fmmbiz.qpic.cn%2Fmmbiz_png%2FyS9OeiaHSLnUGhEgUWibw46SLqLzcLSXqN50usp7fdQ4WNR6cmVOOzmS2ArhzOjVg6kOeNf3uex9GzGdCl1Q2Coib5lpQvXP9KTDT9PUBI8eNk%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg)
+
+![](/api/img?url=https%3A%2F%2Fmmbiz.qpic.cn%2Fsz_mmbiz_png%2FyS9OeiaHSLnUNLibHfysEUic5NUSibWlwylFibtYM73GYT6poBbRqibPvZqKHDHx70LX7rmCHnCrafRA9J2Fmnx6ibqs0iaiavNSQiaCqmmUwSJLE225o%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg)
+
+---
+
+## [7] 想自己动手？
+
+如果你想试试，我整理了一份通用的「书籍榨干器」Skill，直接拿去用。
+
+### 下载 Skill
+
+```
+帮我安装这个 Skill，https://github.com/Heybinshao/book-distiller
+```
+
+复制上面这句话给你的 AI 编程助手，它会自动下载安装。
+
+不同工具加载 Skill 的方式略有不同：
+
+```
+- Hermes → 放到 skills 目录即可自动识别
+- MiMo Code → 导入 Skill 文件
+- Codex → 加载为自定义指令
+
+```
+
+一个完整的 Skill 文件夹，包含：
+
+```
+book-distiller/
+├── SKILL.md              ← 主文件，加载它就能用
+├── scripts/
+│   └── clean_md.py       ← 格式清理脚本
+└── references/
+    └── cross-platform-commands.md  ← 跨平台命令
+```
+
+支持 Hermes、MiMo Code、Codex 等主流 AI 编程助手。macOS 和 Windows 都能用。
+
+### 你需要什么
+
+你的电脑上需要装两个工具：
+
+- **pandoc** — epub→md 转换（macOS: brew install pandoc / Windows: winget install pandoc）
+- **Python 3** — 格式清理（macOS: brew install python / Windows: winget install python）
+
+Skill 加载后会自动检测环境，缺哪个会提醒你装。
+
+### 用法
+
+把 Skill 加载到你的 AI 编程助手里。根据你要拆的数量，用不同的方式：
+
+**拆一本：直接说路径**
+
+```
+拆解这本书，文件在 /你的路径/书名.epub
+```
+
+AI 会自动跑完剩下的步骤。适合第一次试水、只想拆一本书的场景。
+
+**批量拆：用结构化模板**
+
+```
+请先加载书籍榨干器 Skill。
+## 任务
+批量拆解书籍
+## 参数
+- epub文件夹：/你的epub文件夹路径/
+- 输出路径：/你的输出路径/
+
+## 执行
+每批5本，并行5个Agent（一个处理一本），循环直到全部完成（或者指定循环次数）。
+```
+
+批量拆必须说清楚「每批几本、并行几个、循环几次」，否则 AI 可能只拆第一批就停了。这个模板把参数和执行逻辑都写死了，直接复制填空就行。
+
+**参数说明：**
+
+- epub文件夹 — 你放 epub 的目录
+- 输出路径 — 拆解文档保存的位置（不填则默认输出到原文件同目录）
+- 「每批5本，并行5个Agent」— 这是我反复测试后的最优解，超过容易触发限速
+
+![](/api/img?url=https%3A%2F%2Fmmbiz.qpic.cn%2Fsz_mmbiz_png%2FyS9OeiaHSLnUrAfJHx1pAd0brJ6187BbSwjWDeH2icdv8yjibsDpdZbluiaRYwWZibL2wM4kyKOePHasic1LicNpQmMuX8GAuq2tN9sKjYIZwKTj5Q%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg)
+
+### 一点提醒
+
+- **第一次先用一本试**，跑通了再批量
+- 批量一次建议不超过 **5** 本，不容易触发限速
+- 卡住了就重启，不用纠结原因
+- 拆完的文件在原目录，原 epub 会自动移到 已拆解/ 文件夹
+
+---
+
+> 感兴趣的话可以去试试。因为每个人的环境和使用习惯不同，实际用起来可能会遇到我没碰到过的问题。欢迎在评论区反馈，也可以让你的 AI 编程助手修改优化这个 Skill，以符合你的喜好。
+
+我用的 AI 编程助手（免费嘛，随便造）是 **MiMo Code**（小米出品），趁现在有免费模型 mimo-v2.5 可以去试试：
+
+```
+https://mimo.xiaomi.com/zh/mimocode
+```
+
+---
+
+> 本文同步发布在微信公众号「宝藏彬少」。
+> [← 阅读公众号原文](https://mp.weixin.qq.com/s/Fdg1M9XMd9rKfFMnyf9laA)

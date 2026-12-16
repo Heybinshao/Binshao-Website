@@ -9,7 +9,7 @@ import { BlogFilter } from "./blog-filter"
 
 const title = "博客"
 const description =
-  "热爱是创作的种子，创作是表达热爱的语言。这里还放了一些我的历史作品，这些作品代表了我在不同阶段的设计成果。或许它们并不完美，但正是它们让我不断进步，帮助我变得更好。"
+  "折腾，是为了更好用。记录 AI 工作流、效率工具、知识库搭建与设计实践的真实过程。"
 
 const ogImage = `/og/simple?title=${encodeURIComponent("Blog")}&description=${encodeURIComponent(description)}`
 

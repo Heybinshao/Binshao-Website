@@ -1,0 +1,118 @@
+---
+title: "「学 AI 要么别学，要么等强了再用」这话对了一半，错的一半要命"
+description: "别等。找个真实的需求，现在就上手。AI 不会等你准备好，但你会用着用着，就准备好了。"
+createdAt: "2026-08-03"
+image: "/api/img?url=https%3A%2F%2Fmmbiz.qpic.cn%2Fsz_mmbiz_png%2FyS9OeiaHSLnWpGLvwp0t9QAh0A0qXgrgMDy13jkvx7QhlicoNZBLvmgLqG3HcU7KczDmujahMPAGJj4MdNkNH5aHykWjE3MDDX4W949RenvRI%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg"
+category: "blog"
+tags: ["AI思考", "实践"]
+---
+
+> 你好，我是彬少。
+> 一个经手过的东西都会变好用的人。
+
+---
+
+前几天有人跟我说了句特别漂亮的话：
+
+```
+学 AI 这事，要么一开始就别学，要么等模型强了再说。不然你学的那点东西，明年一句话就能完成，中间折腾的人全是白费。
+```
+
+我听完愣了一下。这话听着很有道理，但总觉得哪里不对。
+
+我去年就开始接触 AI 了，陆陆续续的，但一直没深入。今年 4 月离职后扎进去三个月，折腾出来的东西，是以前想都不敢想的。
+
+---
+
+## [1] 去年我也接触过，但没深入
+
+去年我还在上班，业余写了个 PPT 插件（BZBS）。C# 和 VSTO，一个给 PowerPoint 写插件的技术栈，文档全是英文，一个 API 调不通能卡我两天。
+
+那会儿也试过 AI——但用的是网页版。问它一句它答一句，代码得自己复制、自己改，agent 是什么我都不知道。而且模型又弱又少：让它写个代码，输出跟文档对不上；让它总结个东西，逻辑经常是乱的。玩几次就放下了——就这？不值得花时间。
+
+![](/api/img?url=https%3A%2F%2Fmmbiz.qpic.cn%2Fsz_mmbiz_png%2FyS9OeiaHSLnUKfoSt5cHwXPxque8a8bd2ugUx3Jh71dLTM3ee4gqHwosYcksicu5rzauB2GXZic8jaicdb1REECcHB0qLWic7GErY3FrvU2npCyE%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg)
+
+所以「要么别学」这半句，我一度是认同的。
+
+> 去年觉得 AI 没用，不是眼光问题，是那时候的 AI 确实没用——但这句话，不能拿来骗自己一辈子。
+
+---
+
+## [2] 今年三个月，我把自己折腾成了另一种人
+
+今年 4 月离职，接下来的三个月，我把自己扔进 AI 里。
+
+折腾出的东西，放在去年我一样都不敢想：
+
+- 搭了一整套 Hermes 知识库，37 篇正文从头写到现在
+- 自己搞了一个 MCP Server（binshao-trove），让 Hermes、WorkBuddy、Claude Code 三个 AI 助手说同一种语言，共用同一个参考库
+- 找到一个开源的配图 skill，按自己的 IP 形象和文章风格改造成 binshao-illustrations——核心定位、模型参数、工作流、自检清单，改了个遍
+- 把折腾的方法论写成文章《你以为你写清楚了？走一遍试试》，发了——那篇讲的是怎么检查 AI 的工作流是不是真的能跑通。写它之前，我先用它检查了我自己的 skill：模拟 7 条使用路径，揪出 3 个逻辑漏洞，改了才敢发
+
+![](/api/img?url=https%3A%2F%2Fmmbiz.qpic.cn%2Fsz_mmbiz_png%2FyS9OeiaHSLnUVhumwalaEib3OI2IwRHqGIxbUsbN8KY6iaf80JA96XVzLpe4BKZLiaUABVHDjDD5GPKGzfXFbLHYa6hTIicvbE9VuMTZaAcR1c0s%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg)
+
+放在去年，这些我一样都不敢想。
+
+> 三个月能折腾出这些，不是因为我厉害，是因为我一直没停手。
+
+---
+
+## [3] 模型替你做动作，你负责说那句话
+
+现在让 AI 干活，一句话它就干了。但这句话怎么说、说完结果对不对、不对怎么改——这三件事，没折腾过的人是最不会的。
+
+![](/api/img?url=https%3A%2F%2Fmmbiz.qpic.cn%2Fmmbiz_png%2FyS9OeiaHSLnWicddMqBrdJvpPv7Jfhe3Z8bh3icfZzhFeichelD2aUItFKC3nUz71DIG00g8IAextEdqibE8BNnV5PHFiaic5zeibRxElJUCuLGTzb0%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg)
+
+我让 AI 写 binshao-trove 的时候，它很快写出来了，但另一个 AI 助手一调用就返回空。我一看就知道问题在哪：MCP 协议的 tools/call 返回必须用 content 包一层，直接返回 {"result": {"total_files": 16}} 是错的，要 {"result": {"content": [...]}} 才对。
+
+修完这个，后面还有一串小坑等着：文件名里的全角竖杠 ｜ 和半角 | 得归一化，不然按编号找不到文件；参考库里的 .obsidian 插件目录得排除，不然第一次扫描出来的 41 个文件里有 25 个是插件自带的 README；按编号搜 03 的时候，根目录的 03｜工具偏好.md 和子目录的 Hermes/03｜Skill清单.md 会同时命中，得让根目录优先。
+
+每一个坑都不大，但不踩一遍就是不知道。我改造配图 skill 也一样：拿小黑的 skill 当参考实现，按自己的 IP 形象改，折腾了蛮久才跑顺——后来还发现角色手画反了、动作不自然，一张张重生成，改到最后才知道 prompt 里哪些字眼会害我。
+
+这些坑，没折腾过的人一个都碰不到，也一个都不会防。他们拿到强模型，只会觉得「哇好厉害」，然后问一句：那我该让它干嘛？
+
+![](/api/img?url=https%3A%2F%2Fmmbiz.qpic.cn%2Fmmbiz_png%2FyS9OeiaHSLnUSWjgY9XaH1qicPIGsCfYbrxb1Jiag3uh6VabP62f8V0vT0qn8iah9MBsjmJOEz34qDYc2D8icctAOwmEwpLhtJBEjkF4DbQhtUms%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg)
+
+> 坑不会因为你没踩过就不存在，它只会在你踩的时候教你。
+
+---
+
+## [4] 我现在的日常
+
+我现在这么用：
+
+- 文章配图，用我改造的 binshao-illustrations 生成
+- 维护参考库，一句话 binshao-trove 秒出全貌，不用再手动打开一个个文件检查
+- 查资料、跑分析、写脚本，我让 Hermes 去干，它给结果，我判断对不对、该不该改
+
+这三个月的产出，全是这么来的：37 篇知识库、binshao-trove、改造的配图 skill、《[你以为你写清楚了？走一遍试试](https://mp.weixin.qq.com/s?__biz=MzUzMzI2NTMzMg==&mid=2247489779&idx=1&sn=219b0d1149183bf7ee66fd3c62862b8a&scene=21#wechat_redirect)》《[我的三个AI助手，终于开始说同一种语言了](https://mp.weixin.qq.com/s?__biz=MzUzMzI2NTMzMg==&mid=2247489767&idx=1&sn=13431844296613564f635c04e72d6154&scene=21#wechat_redirect)》——没有一样是我先「学完 AI」再动手的，全是边用边长出来的。
+
+你说我是在「学 AI」吗？我觉得不是。我是在用。
+
+![](/api/img?url=https%3A%2F%2Fmmbiz.qpic.cn%2Fsz_mmbiz_png%2FyS9OeiaHSLnUdj8N0paatV1NfxTiawDwPswCHPIsQSH2v4uX3RPI3z36cSkAaTeqiaMPgZzWKCdjjo3JAtr8BXTSLvmkvrkjxZibicqKlmIrqwM0%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg)
+
+> 学 AI 没有毕业证，只有使用时长。
+
+## [5] 总结：现在就上手
+
+那些说「等强了再用」的人，其实没有一个明确的时间点。模型永远在变强，你永远在等。等到你发现它真能干活那天，你连怎么开口都不会——你既不知道它能干什么，也不知道怎么判断它干得好不好。
+
+那句话错就错在，把「学」和「用」切成两半，好像必须先学完才能用。可真实世界是反的：用着用着，就学会了。
+
+去年我浅尝辄止，觉得 AI 就那样。今年扎进去三个月，能让三个 AI 说同一种语言，能把折腾写成文章发出去——中间差的不是智力，是那三个月的手。
+
+如果你也在犹豫要不要学 AI，我的建议只有一个：
+
+> 别等。找个真实的需求，现在就上手。AI 不会等你准备好，但你会用着用着，就准备好了。
+
+![](/api/img?url=https%3A%2F%2Fmmbiz.qpic.cn%2Fsz_mmbiz_png%2FyS9OeiaHSLnW64icESc4XSaLylQYJpS38U8wuqf0tHjSshiaIYRmhFzn0UbTjnSUrCswaGIH3qbU6MxIAo9zECiaK2NHLKVfYoebTticGLE072kU%2F640%3Fwx_fmt%3Dpng%26from%3Dappmsg)
+
+---
+
+> 折腾，是为了更好用。
+> 一个经手过的东西都会变好用的人。
+
+---
+
+> 本文同步发布在微信公众号「宝藏彬少」。
+> [← 阅读公众号原文](https://mp.weixin.qq.com/s/aUsCO4Tc_hkHxQKqUHfx6A)

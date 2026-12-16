@@ -28,11 +28,4 @@ export const SOCIAL_LINKS: SocialLink[] = [
     href: "https://github.com/HeyBinshao",
     iconUrl: "/logos/github.svg",
   },
-  {
-    name: "jike",
-    title: "即刻",
-    username: "@彬少",
-    href: "https://okjk.co/Br3w4c",
-    iconUrl: "/logos/jike.svg",
-  },
 ]

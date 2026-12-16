@@ -7,48 +7,43 @@ export const USER: User = {
   username: "HeyBinshao",
   gender: "male",
   pronouns: "he/him",
-  bio: "内容创作者 & 设计师。播客「硬核糖」主理人，公众号「宝藏彬少」。",
+  bio: "AI Agent 工作流实践者 · 知识管理者 · 内容创作者。公众号「宝藏彬少」，播客「硬核糖」。",
   flipSentences: [
-    "摩羯座｜INFJ",
-    "内容创作者",
-    "平面设计师｜PPT｜画册",
+    "折腾，是为了更好用",
+    "AI Agent 工作流实践者",
+    "知识管理者｜Obsidian",
+    "内容创作者｜宝藏彬少",
+    "PPT｜画册｜平面设计",
     "硬核糖｜播客主理人",
-    "工具爱好者",
-    "宝藏彬少｜夜猫子",
-    "Agent 进化者",
-    "求职中｜找出路",
+    "摩羯座｜INFJ",
     "越主动，越幸运",
-    "勇敢的人先享受人生",
   ],
   address: "广东·中山",
   phoneNumberB64: "",
   emailB64: "Ymluc2hhb2dnQGdtYWlsLmNvbQ==",
   website: "https://binshao.top",
-  jobTitle: "内容创作者 · 设计师",
+  jobTitle: "AI 工作流实践者 · 内容创作者",
   jobs: [
     {
-      title: "内容创作者 · 设计师",
-      company: "Freelance",
+      title: "AI 工作流实践者 · 内容创作者",
+      company: "宝藏彬少",
       website: "https://binshao.top",
     },
   ],
-  about: `Hi，我是彬少 👋
+  about: `Hi，我是彬少，一个经手过的东西都会变好用的人。
 
-🎯 我在做什么
+### 我在做什么
 
-- 公众号「宝藏彬少」主理人 → 分享创作工具 × 效率方法论 × 设计经验
-- 播客「硬核糖」主理人（计划中） → 用声音记录成长与思考
-- PPT 插件「✦BZBS」开发者 → 把「做完PPT之后那一堆破事」全部自动化
+- **AI 工作流与开源工具**：把日常遇到的真实卡点做成可复用的 Skill 和桌面插件，代码公开在 GitHub。
+- **公众号「宝藏彬少」**：记录 AI 折腾过程、效率方法论、知识库搭建与设计经验。
+- **PPT 插件「✦BZBS」**：面向 Windows 版 PowerPoint，把导出、整理、素材提取等重复收尾工作自动化。
+- **播客「硬核糖」**：用声音记录成长与思考。
 
-💡 我相信
+### 我相信
 
-- 每个人都有值得被看见的故事
+- 折腾，是为了更好用
 - 工具是放大器，不是替代品
-- 持续输出比完美更重要
-
-🤝 接单
-
-PPT 设计 | 画册设计，欢迎找我聊聊~`,
+- 持续输出比完美更重要`,
   avatar: "/binshao.jpg",
   avatarVariants: {
     lightOff: "/binshao.jpg",
@@ -59,6 +54,13 @@ PPT 设计 | 画册设计，欢迎找我聊聊~`,
   ogImage: "/OGimage.jpg",
   namePronunciationUrl: "",
   timeZone: "Asia/Shanghai",
-  keywords: ["彬少", "宝藏彬少", "硬核糖", "设计师", "内容创作者"],
+  keywords: [
+    "彬少",
+    "宝藏彬少",
+    "硬核糖",
+    "AI Agent",
+    "知识管理",
+    "内容创作者",
+  ],
   dateCreated: "2026-01-20",
 }
