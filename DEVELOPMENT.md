@@ -1,102 +1,70 @@
 # Development
 
-This guide provides instructions on how to set up and run the project locally.
+`Binshao-Website`（`https://binshao.top`）本地开发与发布指南。
 
-## Prerequisites
+## 环境要求
 
-Ensure you have the following installed:
+- Node.js `24.x`（与 `.nvmrc` 和 `package.json#engines` 一致）
+- pnpm `11.x`
+- Git
 
-- [Node.js](https://nodejs.org/) (Latest LTS version recommended)
-- [pnpm](https://pnpm.io/)
-- [Git](https://git-scm.com/)
-
-## Setup
-
-### 1. Clone the repository
+## 本地开发
 
 ```bash
-git clone https://github.com/ncdai/chanhdai.com.git minimal-dev-portfolio
-cd minimal-dev-portfolio
+git clone https://github.com/Heybinshao/Binshao-Website.git
+cd Binshao-Website
+pnpm install
+cp .env.example .env.local   # 按需填写
+pnpm dev                     # 访问 http://localhost:3000
 ```
 
-### 2. Install Portless
+## 常用修改入口
 
-Documentation: [port1355.dev](https://port1355.dev)
+| 需求                    | 文件路径                                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------------------------ |
+| 个人资料 / 简介 / 关于  | `src/features/portfolio/data/user.ts`                                                            |
+| 社交链接                | `src/features/portfolio/data/social-links-v2.tsx`                                                |
+| AI / 工具面板数据与渲染 | `src/features/portfolio/data/tech-stack.tsx`、`src/features/portfolio/components/tech-stack.tsx` |
+| Projects 作品列表       | `src/features/portfolio/data/projects.ts`                                                        |
+| 页边手写批注            | `src/features/portfolio/components/handwritten-note.tsx`                                         |
+| 字体与页面 Meta         | `src/app/layout.tsx`                                                                             |
+| 暖色主题光影视频        | `src/components/leaves-overlay.tsx`、`public/leaves.mp4`、`public/leaves-poster.jpg`             |
+| 博客文章（MDX）         | `src/features/doc/content/<english-slug>.mdx`                                                    |
+
+> 光影视频容器用 `fixed inset-x-0 top-0 h-lvh`，不用 `inset-0`：移动端 Safari / 微信滚动时工具栏收起会改变动态视口高度，`inset-0` 跟随变高会让 `object-cover` 视频缩放偏移并在微信里闪空。
+
+## 同步公众号推文到博客
+
+直接从已发布的真实公众号推文 URL 拉取转换（本机脚本，不随仓库分发）：
 
 ```bash
-npm install -g portless
+python3 ~/workspace/scripts/wechat-to-blog-mdx.py "https://mp.weixin.qq.com/s/<ARTICLE_ID>" \
+  --slug <english-slug> --tags "标签1,标签2"
 ```
 
-### 3. Install dependencies
+## 推送前校验与部署
+
+`main` 分支直接关联 GitHub Actions CI 和 Vercel Production 自动部署。推送前本地跑一遍全链：
 
 ```bash
-pnpm i
-```
-
-### 4. Configure Environment Variables
-
-Create a `.env.local` file based on `.env.example`:
-
-```bash
-cp .env.example .env.local
-```
-
-Then, update the necessary environment variables inside `.env.local`.
-
-### 5. Run the development server
-
-```bash
-pnpm dev
-```
-
-The application should now be available at https://ncdai.localhost
-
-## Building for Production
-
-```bash
-pnpm build
-```
-
-After building, start the application with:
-
-```bash
-NODE_ENV=production pnpm start
-```
-
-## Before pushing
-
-CI runs these on every push and PR. Run them locally first:
-
-```bash
-pnpm lint
+pnpm format:write
 pnpm format:check
+pnpm lint
+pnpm test:run
 pnpm build
 pnpm check-types
-pnpm registry:validate
 ```
 
-## Registry
-
-This project utilizes **shadcn Registry**, which allows you to manage and distribute custom components, hooks, pages, and other files across multiple React projects. By hosting a registry, you can reuse UI components easily without manually copying code between projects.
-
-### Using Registry in other React projects
-
-If you're working on a different React project and want to reuse the custom components from this repository, visit [chanhdai.com/components](https://chanhdai.com/components) for installation instructions and component documentation.
-
-> Note: These components are compatible with [Tailwind CSS v4](https://tailwindcss.com/blog/tailwindcss-v4) and [React 19](https://react.dev/blog/2024/12/05/react-19).
-
-### Registry configuration
-
-Documentation: [shadcn Registry Docs](https://ui.shadcn.com/docs/registry)
-
-Source files:
-
-- `./src/registry`
-
-Before using the registry, run the following command to build and generate the registry JSON files:
+确认无误后提交推送：
 
 ```bash
-pnpm registry:build
+git add -A
+git commit -m "描述修改内容"
+git push origin main
 ```
 
-When running the `npx shadcn add <registry-url>` command, the selected component will be automatically downloaded and integrated into your project.
+若 CI 已绿但 Vercel 偶发未收到 push 事件，推一条空提交重触发即可：
+
+```bash
+git commit --allow-empty -m "chore: trigger Vercel deployment" && git push origin main
+```

@@ -84,7 +84,7 @@ export function LeavesOverlay() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-[999] opacity-0 transition-opacity duration-700 data-[active=true]:opacity-100"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[999] h-lvh opacity-0 transition-opacity duration-700 data-[active=true]:opacity-100"
       data-active={active}
       style={{ mixBlendMode: "multiply" }}
     >
