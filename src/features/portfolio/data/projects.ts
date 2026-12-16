@@ -143,8 +143,7 @@ export const PROJECTS: Project[] = [
     },
     link: "https://osguider.com/blog",
     skills: ["贡献者"],
-    description:
-      "用中文解读优质开源项目，降低开发者发现和上手好工具的门槛",
+    description: "用中文解读优质开源项目，降低开发者发现和上手好工具的门槛",
     logo: "/project-logos/project-OSGuider.png",
   },
   {

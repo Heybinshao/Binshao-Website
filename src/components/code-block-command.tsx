@@ -20,8 +20,20 @@ function IconSwap({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }
 
-function IconSwapItem({ children, className, key }: { children: React.ReactNode; className?: string; key?: string }) {
-  return <span className={className} key={key}>{children}</span>
+function IconSwapItem({
+  children,
+  className,
+  key,
+}: {
+  children: React.ReactNode
+  className?: string
+  key?: string
+}) {
+  return (
+    <span className={className} key={key}>
+      {children}
+    </span>
+  )
 }
 
 export function CodeBlockCommand({

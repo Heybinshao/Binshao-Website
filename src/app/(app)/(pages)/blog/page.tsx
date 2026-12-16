@@ -4,10 +4,12 @@ import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { getAllDocs } from "@/features/doc/data/documents"
 import type { Doc } from "@/features/doc/types/document"
+
 import { BlogFilter } from "./blog-filter"
 
 const title = "博客"
-const description = "热爱是创作的种子，创作是表达热爱的语言。这里还放了一些我的历史作品，这些作品代表了我在不同阶段的设计成果。或许它们并不完美，但正是它们让我不断进步，帮助我变得更好。"
+const description =
+  "热爱是创作的种子，创作是表达热爱的语言。这里还放了一些我的历史作品，这些作品代表了我在不同阶段的设计成果。或许它们并不完美，但正是它们让我不断进步，帮助我变得更好。"
 
 const ogImage = `/og/simple?title=${encodeURIComponent("Blog")}&description=${encodeURIComponent(description)}`
 
@@ -50,7 +52,7 @@ export default function Page() {
       />
 
       <div className="screen-line-before mx-auto md:max-w-3xl" />
-      <div className="stripe-divider screen-line-after mx-auto md:max-w-3xl" />
+      <div className="screen-line-after stripe-divider mx-auto md:max-w-3xl" />
 
       <div className="min-h-svh">
         <div className="screen-line-after px-4">
@@ -58,9 +60,7 @@ export default function Page() {
         </div>
 
         <div className="px-3 py-4 sm:px-4">
-          <p className="text-sm text-muted-foreground">
-            {description}
-          </p>
+          <p className="text-sm text-muted-foreground">{description}</p>
         </div>
 
         <BlogFilter allPosts={allPosts} allTags={allTags} />

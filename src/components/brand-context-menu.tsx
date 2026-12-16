@@ -1,5 +1,7 @@
 "use client"
 
+import type { Route } from "next"
+import Link from "next/link"
 import { copyText } from "@/utils/copy"
 import { useTiks } from "@rexa-developer/tiks/react"
 import { Download, SquareDashed, Type } from "lucide-react"
@@ -49,10 +51,10 @@ export function BrandContextMenu({ children }: { children: React.ReactNode }) {
         <ContextMenuSeparator />
 
         <ContextMenuItem asChild>
-          <a href="/blog/chanhdai-brand">
+          <Link href={"/blog/chanhdai-brand" as Route}>
             <SquareDashed />
             Brand Guidelines
-          </a>
+          </Link>
         </ContextMenuItem>
 
         <ContextMenuItem asChild>

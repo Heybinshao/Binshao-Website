@@ -60,7 +60,10 @@ function PanelDescription({
   return (
     <div
       data-slot="panel-description"
-      className={cn("py-4 text-base text-balance text-muted-foreground", className)}
+      className={cn(
+        "py-4 text-base text-balance text-muted-foreground",
+        className
+      )}
       {...props}
     />
   )

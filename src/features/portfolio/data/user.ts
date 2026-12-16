@@ -59,12 +59,6 @@ PPT 设计 | 画册设计，欢迎找我聊聊~`,
   ogImage: "/OGimage.jpg",
   namePronunciationUrl: "",
   timeZone: "Asia/Shanghai",
-  keywords: [
-    "彬少",
-    "宝藏彬少",
-    "硬核糖",
-    "设计师",
-    "内容创作者",
-  ],
+  keywords: ["彬少", "宝藏彬少", "硬核糖", "设计师", "内容创作者"],
   dateCreated: "2026-01-20",
 }

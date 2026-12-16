@@ -22,7 +22,10 @@ function SpinningCircularText({
   return (
     <div className={className}>
       {text.split("").map((char, index) => (
-        <span key={index} style={{ marginRight: charSpacing ? `${charSpacing}em` : undefined }}>
+        <span
+          key={index}
+          style={{ marginRight: charSpacing ? `${charSpacing}em` : undefined }}
+        >
           {renderChar(char, index)}
         </span>
       ))}

@@ -1,7 +1,7 @@
 "use client"
 
-import { useRef, useState, useEffect } from "react"
-import { useInView, usePageInView, motion, AnimatePresence } from "motion/react"
+import { useEffect, useRef, useState } from "react"
+import { AnimatePresence, motion, useInView, usePageInView } from "motion/react"
 
 export function FlipSentences({
   children,
@@ -28,7 +28,7 @@ export function FlipSentences({
       <AnimatePresence mode="wait">
         <motion.span
           key={index}
-          className="text-sm text-balance text-muted-foreground inline-block"
+          className="inline-block text-sm text-balance text-muted-foreground"
           initial={{ y: -10, opacity: 0 }}
           animate={{ y: -1, opacity: 1 }}
           exit={{ y: 10, opacity: 0 }}

@@ -1,8 +1,7 @@
 import { promises as fs } from "fs"
 import path from "path"
 import { LRUCache } from "lru-cache"
-import type { registryItemFileSchema } from "shadcn/schema"
-import type { registryItemSchema } from "shadcn/schema"
+import type { registryItemFileSchema, registryItemSchema } from "shadcn/schema"
 import type { z } from "zod"
 
 // LRU cache for cross-request caching of registry items.

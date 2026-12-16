@@ -105,7 +105,7 @@ export function AwardItem({
 
             {canExpand && (
               <div className="shrink-0 text-muted-foreground [&_svg]:size-4">
-                <CollapsibleChevronsUpDownIcon  />
+                <CollapsibleChevronsUpDownIcon />
               </div>
             )}
           </CollapsibleTrigger>

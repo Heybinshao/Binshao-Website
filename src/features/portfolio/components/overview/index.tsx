@@ -1,9 +1,5 @@
 import { urlToName } from "@/utils/url"
-import {
-  BriefcaseBusinessIcon,
-  LinkIcon,
-  MapPinIcon,
-} from "lucide-react"
+import { BriefcaseBusinessIcon, LinkIcon, MapPinIcon } from "lucide-react"
 
 import { USER } from "@/features/portfolio/data/user"
 
@@ -27,12 +23,11 @@ export function Overview() {
           <IntroItemIcon>
             <BriefcaseBusinessIcon />
           </IntroItemIcon>
-          <IntroItemContent>
-            {USER.jobTitle}
-          </IntroItemContent>
+          <IntroItemContent>{USER.jobTitle}</IntroItemContent>
         </IntroItem>
 
-        {/* 地址 */}<IntroItem>
+        {/* 地址 */}
+        <IntroItem>
           <IntroItemIcon>
             <MapPinIcon />
           </IntroItemIcon>

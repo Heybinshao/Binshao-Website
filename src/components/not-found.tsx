@@ -13,7 +13,7 @@ export function NotFound({ className }: { className?: string }) {
         className
       )}
     >
-      <BinshaoMark className="h-14 w-auto sm:h-20 text-foreground" />
+      <BinshaoMark className="h-14 w-auto text-foreground sm:h-20" />
 
       <h1 className="my-6 text-8xl font-medium tracking-tighter tabular-nums">
         404

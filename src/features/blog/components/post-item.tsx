@@ -1,3 +1,4 @@
+import type { Route } from "next"
 import type { ImageProps } from "next/image"
 import Image from "next/image"
 import Link from "next/link"
@@ -19,7 +20,7 @@ export function PostItem({
 
   return (
     <Link
-      href={`/blog/${post.slug}` as any as React.ComponentPropsWithoutRef<typeof Link>['href']}
+      href={`/blog/${post.slug}` as Route}
       className="group/post flex h-full flex-col gap-2 p-2 max-sm:screen-line-before max-sm:screen-line-after sm:nth-[2n+1]:screen-line-before sm:nth-[2n+1]:screen-line-after"
     >
       {post.metadata.image && (
@@ -39,12 +40,12 @@ export function PostItem({
       )}
 
       <div className="flex flex-col gap-1 p-2">
-        <Heading className="text-lg leading-snug font-medium underline-offset-4 group-hover/post:underline line-clamp-2">
+        <Heading className="line-clamp-2 text-lg leading-snug font-medium underline-offset-4 group-hover/post:underline">
           {post.metadata.title}
         </Heading>
 
         <div className="flex items-start justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5 min-w-0">
+          <div className="flex min-w-0 flex-wrap gap-1.5">
             {post.metadata.tags?.map((tag: string) => (
               <span
                 key={tag}

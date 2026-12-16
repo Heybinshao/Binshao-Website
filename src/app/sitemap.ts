@@ -14,10 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : new Date(post.metadata.createdAt).toISOString(),
   }))
 
-  const routes = [
-    "",
-    "/blog",
-  ].map((route) => ({
+  const routes = ["", "/blog"].map((route) => ({
     url: `${SITE_INFO.url}${route}`,
     lastModified: new Date().toISOString(),
   }))

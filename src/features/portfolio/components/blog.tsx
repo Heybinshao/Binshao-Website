@@ -35,9 +35,7 @@ export function Blog() {
 
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {allPosts.slice(0, 6).map((post) => (
-            <li
-              key={post.slug}
-            >
+            <li key={post.slug}>
               <PostItem post={post} headingAs="h3" imageLoading="lazy" />
             </li>
           ))}

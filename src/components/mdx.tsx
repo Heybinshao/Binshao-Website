@@ -45,7 +45,15 @@ import { Heading } from "./heading"
 import { mdxCodeBlockComponents } from "./mdx-code-block"
 import { Testimonial } from "./testimonial"
 
-function AutoTypeTable({ of, generator: _gen, ...props }: { of: string; generator?: unknown; [key: string]: unknown }) {
+function AutoTypeTable({
+  of,
+  generator: _gen,
+  ...props
+}: {
+  of: string
+  generator?: unknown
+  [key: string]: unknown
+}) {
   return (
     <div className="my-4 rounded-lg border p-4 text-sm text-muted-foreground">
       Auto type table for <Code>{of}</Code> (registry removed)

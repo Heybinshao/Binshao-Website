@@ -52,7 +52,8 @@ export function ComponentPreview({
   const Preview = useMemo(() => {
     return (
       <p className="text-sm text-muted-foreground">
-        Component <CodeInline>{name}</CodeInline> not available (registry removed).
+        Component <CodeInline>{name}</CodeInline> not available (registry
+        removed).
       </p>
     )
   }, [name])
@@ -147,7 +148,7 @@ export function ComponentPreview({
             <div
               key={`${replay}-${remountOnThemeChange ? (resolvedTheme ?? "system") : "static"}`}
               data-slot="component-preview"
-              className="flex min-h-72 items-center justify-center "
+              className="flex min-h-72 items-center justify-center"
             >
               <React.Suspense
                 fallback={

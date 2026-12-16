@@ -19,7 +19,7 @@ export function CopyMDButton({ content }: { content: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="inline-flex items-center justify-center gap-1.5 h-7 px-2 rounded-lg text-[0.8125rem] font-medium whitespace-nowrap border-none bg-secondary text-secondary-foreground hover:bg-secondary/80 active:scale-none transition-all select-none"
+      className="inline-flex h-7 items-center justify-center gap-1.5 rounded-lg border-none bg-secondary px-2 text-[0.8125rem] font-medium whitespace-nowrap text-secondary-foreground transition-all select-none hover:bg-secondary/80 active:scale-none"
     >
       {copied ? (
         <IconCheck className="size-3.5" />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import type { ProfilePage as PageSchema, WithContext } from "schema-dts"
 
+import { StripeSeparator } from "@/components/stripe-separator"
 import { Blog } from "@/features/portfolio/components/blog"
 import { Hello } from "@/features/portfolio/components/hello"
 import { Overview } from "@/features/portfolio/components/overview"
@@ -9,7 +10,6 @@ import { ProfileHeader } from "@/features/portfolio/components/profile-header"
 // import { Projects } from "@/features/portfolio/components/projects"
 import { SocialLinks } from "@/features/portfolio/components/social-links-v2"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
-import { StripeSeparator } from "@/components/stripe-separator"
 import { USER } from "@/features/portfolio/data/user"
 
 export const metadata: Metadata = {

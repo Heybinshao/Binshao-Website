@@ -21,9 +21,7 @@ export function PostList({ posts }: { posts: Doc[] }) {
 
         {posts.length === 0 && (
           <div className="screen-line-before screen-line-after p-4 sm:col-span-2">
-            <p className="text-sm text-muted-foreground">
-              这里还没有内容。
-            </p>
+            <p className="text-sm text-muted-foreground">这里还没有内容。</p>
           </div>
         )}
       </div>

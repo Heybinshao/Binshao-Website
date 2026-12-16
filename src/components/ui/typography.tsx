@@ -29,10 +29,7 @@ function ProseMono({
   ...props
 }: React.ComponentProps<typeof Prose>) {
   return (
-    <Prose
-      className={cn("prose-sm text-foreground", className)}
-      {...props}
-    />
+    <Prose className={cn("prose-sm text-foreground", className)} {...props} />
   )
 }
 

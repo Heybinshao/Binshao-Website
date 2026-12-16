@@ -1,7 +1,7 @@
 "use client"
 
 import { createContext, useContext, useEffect, useState } from "react"
-import { ChevronsUpDown, ChevronDown } from "lucide-react"
+import { ChevronDown, ChevronsUpDown } from "lucide-react"
 
 import { Collapsible as CollapsibleRoot } from "@/components/ui/collapsible"
 
@@ -71,7 +71,9 @@ function CollapsibleChevronsUpDownIcon(
   return <ChevronsUpDown {...props} />
 }
 
-function CollapsibleChevronDownIcon(props: React.ComponentPropsWithoutRef<"svg">) {
+function CollapsibleChevronDownIcon(
+  props: React.ComponentPropsWithoutRef<"svg">
+) {
   return <ChevronDown {...props} />
 }
 

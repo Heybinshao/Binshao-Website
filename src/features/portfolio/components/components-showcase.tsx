@@ -1,18 +1,30 @@
+import type { Route } from "next"
 import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
 
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/base/ui/button"
 import { getDocsByCategory } from "@/features/doc/data/documents"
 
-import { cn } from "@/lib/utils"
 import { Panel, PanelHeader, PanelTitle, PanelTitleSup } from "./panel"
 import { PanelTitleCopy } from "./panel-title-copy"
 
 const ID = "components"
 
-function GridItem({ children, className }: { children: React.ReactNode; className?: string }) {
+function GridItem({
+  children,
+  className,
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
   return (
-    <div className={cn("relative overflow-hidden rounded-xl border bg-background", className)}>
+    <div
+      className={cn(
+        "relative overflow-hidden rounded-xl border bg-background",
+        className
+      )}
+    >
       {children}
     </div>
   )
@@ -20,7 +32,7 @@ function GridItem({ children, className }: { children: React.ReactNode; classNam
 
 function PlaceholderDemo({ label }: { label: string }) {
   return (
-    <div className="flex h-full w-full items-center justify-center text-sm text-muted-foreground p-4">
+    <div className="flex h-full w-full items-center justify-center p-4 text-sm text-muted-foreground">
       {label}
     </div>
   )
@@ -115,7 +127,7 @@ export function ComponentsShowcase() {
           variant="secondary"
           size="sm"
           nativeButton={false}
-          render={<Link href={"/components" as any} />}
+          render={<Link href={"/components" as Route} />}
         >
           All Components
           <ArrowRightIcon />

@@ -41,8 +41,8 @@ import {
   CommandShortcut,
 } from "@/components/ui/command"
 import type { DocPreview } from "@/features/doc/types/document"
-import { USER } from "@/features/portfolio/data/user"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links-v2"
+import { USER } from "@/features/portfolio/data/user"
 
 import { BinshaoMark, getMarkSVG } from "./binshao-mark"
 import { getWordmarkSVG } from "./chanhdai-wordmark"
@@ -402,7 +402,6 @@ export function CommandMenu({
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
-
           </CommandList>
         </div>
 

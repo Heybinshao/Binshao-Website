@@ -21,8 +21,20 @@ function IconSwap({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }
 
-function IconSwapItem({ children, className, key }: { children: React.ReactNode; className?: string; key?: string }) {
-  return <span className={className} key={key}>{children}</span>
+function IconSwapItem({
+  children,
+  className,
+  key,
+}: {
+  children: React.ReactNode
+  className?: string
+  key?: string
+}) {
+  return (
+    <span className={className} key={key}>
+      {children}
+    </span>
+  )
 }
 
 const registryItemNames: string[] = []
@@ -49,7 +61,12 @@ export function RegistryCommandAnimated() {
               </IconSwapItem>
             </IconSwap>
 
-            {Object.entries({ pnpm: "pnpm", yarn: "yarn", npm: "npm", bun: "bun" }).map(([key]) => {
+            {Object.entries({
+              pnpm: "pnpm",
+              yarn: "yarn",
+              npm: "npm",
+              bun: "bun",
+            }).map(([key]) => {
               return (
                 <TabsTrigger
                   key={key}
@@ -70,7 +87,12 @@ export function RegistryCommandAnimated() {
             data-language="bash"
             className="block font-mono text-sm text-muted-foreground max-sm:leading-6"
           >
-            {Object.entries({ pnpm: "pnpm dlx", yarn: "yarn", npm: "npx", bun: "bunx --bun" }).map(([key, command]) => {
+            {Object.entries({
+              pnpm: "pnpm dlx",
+              yarn: "yarn",
+              npm: "npx",
+              bun: "bunx --bun",
+            }).map(([key, command]) => {
               return (
                 <TabsContent
                   key={key}
@@ -87,9 +109,7 @@ export function RegistryCommandAnimated() {
 
             <span>{registryConfig.namespace}/</span>
 
-            <span className="text-foreground">
-              [component-name]
-            </span>
+            <span className="text-foreground">[component-name]</span>
           </code>
         </pre>
       </Tabs>
@@ -99,7 +119,10 @@ export function RegistryCommandAnimated() {
         variant="ghost"
         size="icon-sm"
         text={() => {
-          const baseCommand = { pnpm: "pnpm dlx", yarn: "yarn", npm: "npx", bun: "bunx --bun" }[packageManager] || "pnpm dlx"
+          const baseCommand =
+            { pnpm: "pnpm dlx", yarn: "yarn", npm: "npx", bun: "bunx --bun" }[
+              packageManager
+            ] || "pnpm dlx"
           return `${baseCommand} shadcn@latest add ${registryConfig.namespace}/[component-name]`
         }}
         event="copy_npm_command"

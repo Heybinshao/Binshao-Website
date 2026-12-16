@@ -1,10 +1,10 @@
 "use client"
 
-import { Suspense, useState, useMemo } from "react"
+import { Suspense, useMemo, useState } from "react"
 
-import type { Doc } from "@/features/doc/types/document"
 import { PostList } from "@/features/blog/components/post-list"
 import { PostListWithSearch } from "@/features/blog/components/post-list-with-search"
+import type { Doc } from "@/features/doc/types/document"
 
 export function BlogFilter({
   allPosts,

@@ -22,20 +22,38 @@ const FEATURED_TESTIMONIALS = [...TESTIMONIALS_1, ...TESTIMONIALS_2]
   .filter((item) => item.isFeatured)
   .sort((a, b) => Number(a.order ?? 999) - Number(b.order ?? 999))
 
-function TestimonialSpotlight({ children, className }: { children: React.ReactNode; className?: string }) {
+function TestimonialSpotlight({
+  children,
+  className,
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
   return <div className={cn("relative", className)}>{children}</div>
 }
 
-function Testimonial({ children, className }: { children: React.ReactNode; className?: string }) {
+function Testimonial({
+  children,
+  className,
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
   return <div className={cn(className)}>{children}</div>
 }
 
-function TestimonialQuote({ children, className }: { children: React.ReactNode; className?: string }) {
+function TestimonialQuote({
+  children,
+  className,
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
   return <blockquote className={cn(className)}>{children}</blockquote>
 }
 
 function TestimonialAuthor({ children }: { children: React.ReactNode }) {
-  return <div className="flex items-center gap-2 mt-2">{children}</div>
+  return <div className="mt-2 flex items-center gap-2">{children}</div>
 }
 
 function TestimonialAvatar({ children }: { children: React.ReactNode }) {
@@ -58,7 +76,7 @@ function TestimonialAvatarRing() {
 }
 
 function TestimonialAuthorName({ children }: { children: React.ReactNode }) {
-  return <div className="font-medium text-sm">{children}</div>
+  return <div className="text-sm font-medium">{children}</div>
 }
 
 function TestimonialAuthorTagline({ children }: { children: React.ReactNode }) {
