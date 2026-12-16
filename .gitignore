@@ -43,3 +43,7 @@ next-env.d.ts
 
 # ncdai
 .ncdai
+
+# local dev process files (never publish; only build/runtime files belong on GitHub)
+plans/
+.claude/
