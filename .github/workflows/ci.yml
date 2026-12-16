@@ -70,11 +70,8 @@ jobs:
       # `PageProps` global that Next.js generates into `.next/types/**` during
       # `next build`. On a fresh checkout (no `.next/`), `pnpm check-types` fails
       # with "Cannot find name 'PageProps'" until a build has generated those types.
-      - name: Build (includes registry build via Bun)
+      - name: Build
         run: pnpm build
 
       - name: Typecheck
         run: pnpm check-types
-
-      - name: Validate registry
-        run: pnpm registry:validate
