@@ -8,3 +8,8 @@ minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
   - shadcn
   - "@base-ui/*"
+
+overrides:
+  vite: "8.4.3"
+  js-yaml@<4: "3.15.3"
+  mdast-util-to-hast: "^13.2.1"

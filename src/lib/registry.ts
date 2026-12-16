@@ -1,8 +1,9 @@
 import { promises as fs } from "fs"
 import path from "path"
 import { LRUCache } from "lru-cache"
-import type { registryItemFileSchema, registryItemSchema } from "shadcn/schema"
-import type { z } from "zod"
+
+type RegistryItemFile = { path: string; type?: string; target?: string | null }
+type RegistryItem = { files?: RegistryItemFile[] }
 
 // LRU cache for cross-request caching of registry items.
 // File reads are I/O-bound, so caching improves dev server performance.
@@ -25,7 +26,7 @@ export async function getRegistryItem(name: string) {
   return null
 }
 
-async function getFileContent(file: z.infer<typeof registryItemFileSchema>) {
+async function getFileContent(file: RegistryItemFile) {
   let code = await fs.readFile(file.path, "utf-8")
 
   // Some registry items uses default export.
@@ -65,7 +66,7 @@ export function fixImport(content: string) {
   return content.replace(regex, replacement)
 }
 
-function fixFilePaths(files: z.infer<typeof registryItemSchema>["files"]) {
+function fixFilePaths(files: RegistryItem["files"]) {
   if (!files) {
     return []
   }
@@ -83,7 +84,7 @@ function fixFilePaths(files: z.infer<typeof registryItemSchema>["files"]) {
   })
 }
 
-function getFileTarget(file: z.infer<typeof registryItemFileSchema>) {
+function getFileTarget(file: RegistryItemFile) {
   let target = file.target
 
   if (!target || target === "") {
